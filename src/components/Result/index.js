@@ -1,60 +1,57 @@
-import {Link} from 'react-router-dom'
-import Header from '../Header'
-import './index.css'
+import Header from '../../components/Header'
 
 const Result = props => {
-  const {location} = props
-  const {state} = location
-  const {score, formattedTimer, timeUp} = state
+  const {location, history} = props
+
+  const state = location.state || {}
+
+  const {score = 0, total = 0, timeTaken = 0, timeUp = false} = state
+
+  const formatTime = s => {
+    const h = String(Math.floor(s / 3600)).padStart(2, '0')
+    const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0')
+    const sec = String(s % 60).padStart(2, '0')
+
+    return `${h}:${m}:${sec}`
+  }
+
+  const reattempt = () => {
+    history.replace('/assessment')
+  }
 
   return (
     <>
       <Header />
-      <div className="bg-container">
-        {timeUp ? (
-          <div className="result-container">
-            <img
-              src="https://res.cloudinary.com/dzaz9bsnw/image/upload/v1705260308/calender_1_1_fttxjx.jpg"
-              alt="time up"
-              className="result-image"
-            />
-            <h1 className="congrats-head">Time is up!</h1>
-            <p className="about-time">
-              You did not complete the assessment within the time
-            </p>
-            <p className="about-time">Time Taken:</p>
-            <p className="about-time">{formattedTimer}</p>
-            <p className="about-score">Your score:</p>
-            <p className="about-score">{score}</p>
-            <Link to="/assessment">
-              <button type="button" className="re-btn">
-                Reattempt
-              </button>
-            </Link>
-          </div>
-        ) : (
-          <div className="result-container">
-            <img
-              src="https://res.cloudinary.com/dzaz9bsnw/image/upload/v1704821915/Layer_2_prwvp6.jpg"
-              alt="time up"
-              className="result-image"
-            />
-            <h1 className="congrats-head">
-              Congrats! You completed the assessment.
-            </h1>
 
-            <p className="about-time">Time Taken:</p>
-            <p className="about-time">{formattedTimer}</p>
-            <p className="about-score">Your score:</p>
-            <p className="about-score">{score}</p>
-            <Link to="/assessment">
-              <button type="button" className="re-btn">
-                Reattempt
-              </button>
-            </Link>
-          </div>
-        )}
-      </div>
+      {timeUp ? (
+        <>
+          <h1>Time is up!</h1>
+
+          <p>You did not complete the assessment within the time</p>
+
+          <img
+            src="https://assets.ccbp.in/frontend/react-js/nxt-assess-time-up-img.png"
+            alt="time up"
+          />
+        </>
+      ) : (
+        <>
+          <h1>Congrats! You completed the assessment</h1>
+
+          <img
+            src="https://assets.ccbp.in/frontend/react-js/nxt-assess-submit-img.png"
+            alt="submit"
+          />
+        </>
+      )}
+
+      <p>Your score</p>
+      <p>{score}</p>
+
+      <p>Time Taken</p>
+      <p>{formatTime(timeTaken)}</p>
+
+      <button onClick={reattempt}>Reattempt</button>
     </>
   )
 }

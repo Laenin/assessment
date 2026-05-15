@@ -1,8 +1,12 @@
 import './index.css'
 
 const SingleSelectQuestion = props => {
-  const {question, selectedOption, handleOptionSelect, moveToNextQuestion} =
-    props
+  const {
+    question,
+    selectedOption,
+    handleOptionSelect,
+    moveToNextQuestion,
+  } = props
   return (
     <div className="single-select-container">
       <h2 className="question-text-single">{question.questionText}</h2>

@@ -1,31 +1,22 @@
+import {Link, withRouter} from 'react-router-dom'
 import Cookies from 'js-cookie'
-import {withRouter, Link} from 'react-router-dom'
-
-import './index.css'
 
 const Header = props => {
-  const onClickLogout = () => {
-    const {history} = props
+  const logout = () => {
     Cookies.remove('jwt_token')
-    history.replace('/login')
+    props.history.replace('/login')
   }
 
   return (
-    <nav className="nav-container">
-      <div className="item-container">
-        <Link to="/">
-          <img
-            src="https://res.cloudinary.com/dzaz9bsnw/image/upload/v1704821765/Group_8005_vgjmvh.jpg"
-            alt="website logo"
-            className="image"
-          />
-        </Link>
-      </div>
-      <Link to="/login">
-        <button onClick={onClickLogout} type="button" className="logOutButton">
-          Logout
-        </button>
+    <nav>
+      <Link to="/">
+        <img
+          src="https://assets.ccbp.in/frontend/react-js/nxt-assess-logo-img.png"
+          alt="website logo"
+        />
       </Link>
+
+      <button onClick={logout}>Logout</button>
     </nav>
   )
 }
